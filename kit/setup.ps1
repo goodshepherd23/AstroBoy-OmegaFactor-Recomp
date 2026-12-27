@@ -162,6 +162,10 @@ if (Test-Path -LiteralPath $src) { Remove-Item -LiteralPath $src -Recurse -Force
 New-Item -ItemType Directory -Force -Path $src | Out-Null
 Copy-Item -LiteralPath "$kit\game\CMakeLists.txt", "$kit\game\game.toml" -Destination $src
 Copy-Item -LiteralPath "$kit\game\src" -Destination "$src\src" -Recurse
+# Zips carry no time zone, so a kit packed on a UTC machine can unpack with dates hours ahead of this
+# PC's clock, and Ninja refuses to build from files dated in the future. Date the copies now.
+$now = Get-Date
+Get-ChildItem -LiteralPath $src -Recurse -File | ForEach-Object { $_.LastWriteTime = $now }
 Copy-Item -LiteralPath $gbarc -Destination "$src\gbarecomp" -Recurse
 $coreDst = "$src\gbarecomp\external\arm-recomp-core"
 if (Test-Path -LiteralPath $coreDst) { Remove-Item -LiteralPath $coreDst -Recurse -Force }
