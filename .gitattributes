@@ -1,0 +1,2 @@
+# Ship the kit files with the same bytes wherever the release is built.
+/kit/** text eol=lf
