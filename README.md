@@ -67,7 +67,7 @@ AstroBoy.exe is a small, unsigned launcher that starts `kit\setup.ps1` in PowerS
 and some antivirus engines flag that pattern. From v0.1.1, releases are built by GitHub Actions from this
 repository's source (`.github/workflows/release.yml`). To check that your download is one of those builds:
 
-`gh attestation verify AstroBoy-OmegaFactor-Recomp-v0.1.1-windows-x64.zip --repo goodshepherd23/AstroBoy-OmegaFactor-Recomp`
+`gh attestation verify AstroBoy-OmegaFactor-Recomp-v0.1.2-windows-x64.zip --repo goodshepherd23/AstroBoy-OmegaFactor-Recomp`
 
 ## Status
 
