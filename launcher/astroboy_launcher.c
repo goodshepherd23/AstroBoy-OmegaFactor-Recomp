@@ -152,12 +152,11 @@ static int play(const wchar_t *args) {
         si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = out; si.hStdError = out; si.hStdInput = in;
     }
     /* The game's DLLs (SDL2, libc++, libunwind) sit beside it, where Windows looks first. */
-    BOOL ok = CreateProcessW(exe, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED, NULL, dir, &si, &pi);
+    BOOL ok = CreateProcessW(exe, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, dir, &si, &pi);
     if (out != INVALID_HANDLE_VALUE) CloseHandle(out);
     if (in != INVALID_HANDLE_VALUE) CloseHandle(in);
     if (!ok) { fail(L"The game could not start. Run AstroBoy.exe --rebuild to rebuild it."); return 1; }
     place_on_fast_cores(pi.hProcess);
-    ResumeThread(pi.hThread);
     CloseHandle(pi.hThread);
 
     /* Launched from a launcher, the window can otherwise come up without keyboard focus. */
